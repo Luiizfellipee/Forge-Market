@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#0f1114"/>
+  <rect x="20" y="20" width="472" height="472" rx="96" fill="none" stroke="#c9a45c" stroke-opacity=".35" stroke-width="8"/>
+  <!-- anvil -->
+  <path d="M84 214 Q140 214 170 190 L420 190 L420 238 L366 246 Q330 254 322 292 L322 328 L374 328 L374 372 L174 372 L174 328 L226 328 L226 292 Q218 258 176 248 Q120 238 84 214 Z" fill="#c9a45c"/>
+  <!-- rising market line -->
+  <path d="M150 156l66-40 54 22 80-58" fill="none" stroke="#e2bd6c" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="350" cy="80" r="16" fill="#e2bd6c"/>
+</svg>

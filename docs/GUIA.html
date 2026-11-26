@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guia Forge Market</title>
+<meta name="description" content="Guia prático para iniciantes: como usar o Forge Market para ganhar gold no WoW Forever.">
+<style>
+:root {
+  --bg: #0b0c0e; --surface: #121417; --surface-2: #171a1e; --surface-3: #1e2227;
+  --border: #252a31; --border-strong: #333a43;
+  --text: #e8e6e1; --text-2: #a3a8b0; --muted: #747b85;
+  --gold: #c9a45c; --gold-strong: #e2bd6c; --gold-soft: rgba(201,164,92,.12);
+  --profit: #3fb950; --profit-soft: rgba(63,185,80,.12);
+  --loss: #f0564e; --loss-soft: rgba(240,86,78,.12);
+  --info: #58a6ff; --warn: #d29922;
+  --coin-g: #e6c35c; --coin-s: #c4c8cc; --coin-c: #c98552;
+  --radius: 10px;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #f4f3f0; --surface: #fff; --surface-2: #f8f7f4; --surface-3: #efede8;
+    --border: #e2dfd8; --border-strong: #cfcbc2;
+    --text: #1b1c1e; --text-2: #4d525a; --muted: #737983;
+    --gold: #9a7428; --gold-strong: #7d5c17; --gold-soft: rgba(154,116,40,.1);
+    --profit: #1a7f37; --profit-soft: rgba(26,127,55,.1);
+    --loss: #cf222e; --loss-soft: rgba(207,34,46,.08);
+    --info: #0969da; --warn: #9a6700;
+    --coin-g: #a67c00; --coin-s: #6b7178; --coin-c: #a35a26;
+    color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg: #f4f3f0; --surface: #fff; --surface-2: #f8f7f4; --surface-3: #efede8;
+  --border: #e2dfd8; --border-strong: #cfcbc2;
+  --text: #1b1c1e; --text-2: #4d525a; --muted: #737983;
+  --gold: #9a7428; --gold-strong: #7d5c17; --gold-soft: rgba(154,116,40,.1);
+  --profit: #1a7f37; --profit-soft: rgba(26,127,55,.1);
+  --loss: #cf222e; --loss-soft: rgba(207,34,46,.08);
+  --info: #0969da; --warn: #9a6700;
+  --coin-g: #a67c00; --coin-s: #6b7178; --coin-c: #a35a26;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.6 'Segoe UI Variable','Segoe UI',system-ui,-apple-system,sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: var(--gold); }
+h1,h2,h3 { line-height: 1.25; letter-spacing: -.01em; }
+h2 { font-size: 24px; margin: 0 0 6px; }
+h3 { font-size: 17px; margin: 0 0 6px; }
+p { margin: 0 0 12px; }
+code, kbd { font-family: 'Cascadia Mono',ui-monospace,monospace; font-size: .88em; background: var(--surface-3); border: 1px solid var(--border); border-radius: 5px; padding: 1px 6px; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* layout */
+.top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 16px; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .16em; font-size: 13px; }
+.brand svg { width: 30px; height: 30px; }
+.top .spacer { flex: 1; }
+.progress-pill { font-size: 12px; color: var(--text-2); border: 1px solid var(--border); border-radius: 999px; padding: 4px 10px; white-space: nowrap; }
+.btn { cursor: pointer; border: 1px solid var(--border-strong); background: var(--surface-3); color: var(--text); border-radius: 8px; padding: 7px 12px; font: inherit; font-size: 13px; }
+.btn:hover { border-color: var(--gold); }
+.btn.gold { background: var(--gold); color: #16130c; border-color: var(--gold); font-weight: 600; }
+.wrap { display: grid; grid-template-columns: 240px minmax(0,1fr); max-width: 1180px; margin: 0 auto; }
+nav.toc { position: sticky; top: 56px; align-self: start; height: calc(100vh - 56px); overflow-y: auto; padding: 20px 12px; border-right: 1px solid var(--border); }
+nav.toc a { display: flex; gap: 10px; align-items: center; padding: 7px 10px; border-radius: 8px; color: var(--text-2); text-decoration: none; font-size: 14px; }
+nav.toc a:hover { background: var(--surface-2); color: var(--text); }
+nav.toc a.active { background: var(--surface-3); color: var(--text); }
+nav.toc a .n { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; border: 1px solid var(--border-strong); color: var(--muted); flex: none; }
+nav.toc a.active .n { border-color: var(--gold); color: var(--gold); }
+main { padding: 28px 32px 80px; min-width: 0; }
+section { padding: 36px 0; border-bottom: 1px solid var(--border); }
+section:last-child { border-bottom: 0; }
+.kicker { color: var(--gold); font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 6px; }
+.lead { color: var(--text-2); font-size: 16px; max-width: 70ch; }
+
+/* components */
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
+.grid { display: grid; gap: 12px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+.g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.callout { display: flex; gap: 12px; border: 1px solid var(--border); border-left: 3px solid var(--gold); background: var(--gold-soft); border-radius: 8px; padding: 12px 14px; margin: 14px 0; }
+.callout.warn { border-left-color: var(--warn); background: color-mix(in srgb, var(--warn) 9%, transparent); }
+.callout.ok { border-left-color: var(--profit); background: var(--profit-soft); }
+.callout > div > b:first-child { display: block; margin-bottom: 2px; }
+.callout .ic { font-size: 18px; line-height: 1.4; }
+.hero { display: grid; grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); gap: 24px; align-items: center; padding-top: 8px; }
+.hero h1 { font-size: 34px; margin: 0 0 12px; }
+.hero h1 span { color: var(--gold); }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; margin-top: 18px; }
+.stat { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+.stat b { display: block; font-size: 20px; }
+.stat span { font-size: 12px; color: var(--muted); }
+.pill { display: inline-block; font-size: 11px; border-radius: 999px; padding: 1px 8px; border: 1px solid var(--border-strong); color: var(--text-2); }
+.pill.profit { color: var(--profit); border-color: color-mix(in srgb, var(--profit) 40%, transparent); background: var(--profit-soft); }
+.pill.loss { color: var(--loss); border-color: color-mix(in srgb, var(--loss) 40%, transparent); background: var(--loss-soft); }
+.pill.gold { color: var(--gold); border-color: color-mix(in srgb, var(--gold) 40%, transparent); background: var(--gold-soft); }
+.steps { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.steps > li { counter-increment: s; position: relative; padding: 14px 14px 14px 56px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+.steps > li::before { content: counter(s); position: absolute; left: 14px; top: 14px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 13px; color: var(--gold); border: 1px solid var(--gold); }
+.steps b { display: block; }
+.steps p { margin: 4px 0 0; color: var(--text-2); }
+.coin-g { color: var(--coin-g); font-weight: 700; } .coin-s { color: var(--coin-s); font-weight: 700; } .coin-c { color: var(--coin-c); font-weight: 700; }
+
+/* tour mock */
+.mock { display: grid; grid-template-columns: 170px minmax(0,1fr); border: 1px solid var(--border-strong); border-radius: var(--radius); overflow: hidden; background: var(--surface); min-height: 380px; }
+.mock .side { background: var(--surface-2); border-right: 1px solid var(--border); padding: 10px 8px; display: flex; flex-direction: column; gap: 2px; }
+.mock .side button { all: unset; cursor: pointer; display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 7px; font-size: 13px; color: var(--text-2); }
+.mock .side button:hover { background: var(--surface-3); color: var(--text); }
+.mock .side button[aria-selected="true"] { background: var(--surface-3); color: var(--text); box-shadow: inset 2px 0 0 var(--gold); }
+.mock .side button:focus-visible { outline: 2px solid var(--gold); }
+.mock .pane { padding: 18px 20px; min-width: 0; }
+.mock .pane h3 { display: flex; align-items: center; gap: 8px; font-size: 18px; }
+.mock .pane .what { color: var(--text-2); }
+.mock .pane ul { margin: 8px 0 12px; padding-left: 18px; color: var(--text-2); }
+.mock .pane li { margin: 4px 0; }
+.mock .pane li b { color: var(--text); }
+.mock .tip { border-top: 1px dashed var(--border-strong); padding-top: 10px; margin-top: 10px; font-size: 14px; }
+.mock .tip::before { content: "💡 Dica de iniciante: "; font-weight: 700; color: var(--gold); }
+.topbar-demo { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0 0; }
+.topbar-demo button { all: unset; cursor: pointer; font-size: 12px; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--surface-2); }
+.topbar-demo button:hover, .topbar-demo button.on { border-color: var(--gold); color: var(--gold); }
+.topbar-demo button:focus-visible { outline: 2px solid var(--gold); }
+#topbarExplain { margin-top: 10px; min-height: 48px; color: var(--text-2); font-size: 14px; }
+
+/* tools */
+.tool { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
+label.f { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--text-2); flex: 1 1 120px; min-width: 0; }
+input[type=number], input[type=text], select { width: 100%; background: var(--surface-2); color: var(--text); border: 1px solid var(--border-strong); border-radius: 8px; padding: 8px 10px; font: inherit; font-size: 14px; }
+input:focus, select:focus { outline: 2px solid color-mix(in srgb, var(--gold) 60%, transparent); border-color: var(--gold); }
+input[type=range] { width: 100%; accent-color: var(--gold); }
+.result { margin-top: 14px; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px; }
+.result div { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 10px; }
+.result small { display: block; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.result b { font-size: 16px; }
+.verdict { margin-top: 12px; padding: 10px 12px; border-radius: 8px; font-weight: 600; }
+.verdict.good { background: var(--profit-soft); color: var(--profit); }
+.verdict.bad { background: var(--loss-soft); color: var(--loss); }
+.verdict.meh { background: color-mix(in srgb, var(--warn) 12%, transparent); color: var(--warn); }
+.bar { height: 10px; border-radius: 999px; background: var(--surface-3); overflow: hidden; display: flex; margin-top: 10px; }
+.bar span { display: block; height: 100%; }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--text-2); margin-top: 6px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+
+/* checklist */
+.check { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.check li { display: flex; gap: 12px; align-items: flex-start; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; }
+.check input { width: 18px; height: 18px; accent-color: var(--profit); margin-top: 3px; flex: none; cursor: pointer; }
+.check li.done { opacity: .65; }
+.check li.done b { text-decoration: line-through; }
+.check b { display: block; }
+.check span { color: var(--text-2); font-size: 14px; }
+.check .where { display: inline-block; margin-top: 4px; font-size: 12px; color: var(--gold); }
+.meter { height: 8px; background: var(--surface-3); border-radius: 999px; overflow: hidden; margin: 12px 0 16px; }
+.meter span { display: block; height: 100%; width: 0; background: var(--profit); transition: width .3s; }
+
+/* accordion */
+details { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 0 16px; margin-bottom: 8px; }
+details[open] { border-color: var(--border-strong); }
+summary { cursor: pointer; padding: 14px 0; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; color: var(--gold); font-size: 18px; line-height: 1; }
+details[open] summary::after { content: "−"; }
+details > div { padding: 0 0 14px; color: var(--text-2); }
+
+/* tables */
+.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
+.tbl th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); padding: 8px 10px; border-bottom: 1px solid var(--border); }
+.tbl td { padding: 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.tbl tr:last-child td { border-bottom: 0; }
+.tbl-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+.tree { font-family: 'Cascadia Mono',ui-monospace,monospace; font-size: 13px; line-height: 1.9; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; overflow-x: auto; white-space: pre; }
+.tree .c { color: var(--muted); }
+.tree .k { color: var(--gold); }
+.gloss-search { margin-bottom: 12px; }
+dl.gloss { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
+dl.gloss div { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+dl.gloss dt { font-weight: 700; }
+dl.gloss dd { margin: 2px 0 0; color: var(--text-2); font-size: 14px; }
+.empty { color: var(--muted); font-size: 14px; display: none; }
+footer { color: var(--muted); font-size: 13px; padding: 24px 0 0; }
+
+@media (max-width: 900px) {
+  .wrap { grid-template-columns: minmax(0,1fr); }
+  nav.toc { display: none; }
+  main { padding: 20px 16px 60px; }
+  .hero { grid-template-columns: minmax(0,1fr); }
+  .g2, .g3, dl.gloss { grid-template-columns: minmax(0,1fr); }
+  .result { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .mock { grid-template-columns: minmax(0,1fr); }
+  .mock .side { flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--border); }
+  .mock .side button { white-space: nowrap; }
+  .hero h1 { font-size: 27px; }
+  .progress-pill { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .meter span { transition: none; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#0f1114"/><path d="M84 214 Q140 214 170 190 L420 190 L420 238 L366 246 Q330 254 322 292 L322 328 L374 328 L374 372 L174 372 L174 328 L226 328 L226 292 Q218 258 176 248 Q120 238 84 214 Z" fill="#c9a45c"/><path d="M150 156l66-40 54 22 80-58" fill="none" stroke="#e2bd6c" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><circle cx="350" cy="80" r="16" fill="#e2bd6c"/></svg>
+    <span>FORGE MARKET · GUIA</span>
+  </div>
+  <div class="spacer"></div>
+  <span class="progress-pill" id="pillProgress">Primeiros passos: 0/8</span>
+  <button class="btn" id="themeBtn" type="button" aria-label="Alternar tema claro/escuro">◐ Tema</button>
+</header>
+
+<div class="wrap">
+  <nav class="toc" aria-label="Seções do guia">
+    <a href="#inicio"><span class="n">1</span>O que é</a>
+    <a href="#instalar"><span class="n">2</span>Instalar e abrir</a>
+    <a href="#gold101"><span class="n">3</span>Gold para iniciantes</a>
+    <a href="#tour"><span class="n">4</span>Tour pela tela</a>
+    <a href="#primeiro"><span class="n">5</span>Seu primeiro gold</a>
+    <a href="#simulador"><span class="n">6</span>Simulador de lucro</a>
+    <a href="#estrategias"><span class="n">7</span>Estratégias</a>
+    <a href="#rotina"><span class="n">8</span>Rotina diária</a>
+    <a href="#arquivos"><span class="n">9</span>Onde fica cada coisa</a>
+    <a href="#problemas"><span class="n">10</span>Problemas comuns</a>
+    <a href="#glossario"><span class="n">11</span>Glossário</a>
+  </nav>
+
+  <main>
+    <!-- 1 -->
+    <section id="inicio" style="padding-top:8px">
+      <div class="hero">
+        <div>
+          <div class="kicker">Guia prático para iniciantes</div>
+          <h1>Ganhe <span>gold</span> no WoW Forever sabendo <span>o que vale a pena</span>.</h1>
+          <p class="lead">O Forge Market é um painel que roda no seu computador e acompanha o Auction House (a "casa de leilões" do jogo) quase em tempo real. Ele mostra o que dá lucro fabricar, quanto custam os materiais, o que realmente vende e quando os seus cooldowns ficam prontos.</p>
+          <p class="lead">Você não precisa entender de economia: o app faz as contas, e este guia ensina a ler o resultado.</p>
+        </div>
+        <div class="card">
+          <h3>Em uma frase</h3>
+          <p style="color:var(--text-2)">Comprar materiais barato → fabricar algo → vender mais caro do que custou, <b style="color:var(--text)">só quando há gente comprando</b>. O Forge Market responde "o quê", "quanto" e "quando".</p>
+          <div class="stats">
+            <div class="stat"><b class="num">~7.000</b><span>itens monitorados</span></div>
+            <div class="stat"><b class="num">~2.500</b><span>receitas</span></div>
+            <div class="stat"><b class="num">1×/h</b><span>atualização</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="callout"><span class="ic">ℹ️</span><div><b>De onde vêm os dados?</b>Do site comunitário <a href="https://auctionhouse.tk.gg" target="_blank" rel="noreferrer">auctionhouse.tk.gg</a>, que lê a cada hora o Auction House oficial pela API da Blizzard. É gratuito e não tem garantia de funcionamento. Se ele sair do ar, o app continua mostrando os últimos dados salvos.</div></div>
+    </section>
+
+    <!-- 2 -->
+    <section id="instalar">
+      <div class="kicker">Passo 0</div>
+      <h2>Instalar e abrir</h2>
+      <p class="lead">Você só faz isso uma vez. Depois, basta dar dois cliques para abrir.</p>
+      <ol class="steps">
+        <li><b>Instale o Docker Desktop</b><p>Baixe em <a href="https://www.docker.com/products/docker-desktop/" target="_blank" rel="noreferrer">docker.com</a> e instale normalmente (avançar, avançar…). O Docker é o "motor" que roda o app sem você precisar instalar mais nada.</p></li>
+        <li><b>Dê dois cliques em <code>start.bat</code></b><p>Fica na pasta do projeto. Ele abre o Docker se estiver fechado, prepara tudo e abre o navegador sozinho. <b>A primeira vez demora alguns minutos</b>; as próximas levam segundos.</p></li>
+        <li><b>Espere a primeira sincronização</b><p>Na primeira abertura o app baixa a lista de mercados, todas as receitas e os preços atuais. Em 1 ou 2 minutos o Dashboard se enche de números.</p></li>
+        <li><b>(Opcional) Instale como aplicativo</b><p>No Chrome ou no Edge, clique no ícone <b>Instalar</b> na barra de endereço. O Forge Market ganha janela própria e um atalho no Menu Iniciar.</p></li>
+        <li><b>Para fechar: <code>stop.bat</code></b><p>Desliga tudo <b>sem apagar nada</b>. Seus dados (inventário, metas, cooldowns…) ficam salvos.</p></li>
+      </ol>
+      <div class="callout warn"><span class="ic">⚠️</span><div><b>O endereço</b>Normalmente é <code>http://localhost:3000</code>. Se outro programa usar essa porta, troque <code>FRONTEND_PORT</code> no arquivo <code>.env</code> (por exemplo, para 3010) e rode <code>start.bat</code> de novo. O próprio script avisa quando a porta está ocupada.</div></div>
+      <div class="callout"><span class="ic">🌍</span><div><b>Escolha o SEU servidor primeiro</b>O app vem configurado para <b>US · PvP · Horde</b>. Se você joga em outra região, ruleset ou facção, vá em <b>Settings › Mercado</b>, escolha a combinação certa e clique em <b>Aplicar</b>. Preços de outro Auction House não servem para você.</div></div>
+    </section>
+
+    <!-- 3 -->
+    <section id="gold101">
+      <div class="kicker">O mínimo que você precisa saber</div>
+      <h2>Gold para iniciantes</h2>
+      <p class="lead">Cinco ideias resolvem 90% das dúvidas. Use o conversor para se acostumar com as moedas.</p>
+
+      <div class="grid g2">
+        <div class="tool">
+          <h3>💰 Conversor de moedas</h3>
+          <p style="color:var(--text-2);font-size:14px">1 <span class="coin-g">g</span> = 100 <span class="coin-s">s</span> = 10.000 <span class="coin-c">c</span>. O app guarda tudo em cobre para nunca errar na conta.</p>
+          <div class="row">
+            <label class="f">Ouro (g)<input type="number" id="cvG" min="0" value="12" inputmode="numeric"></label>
+            <label class="f">Prata (s)<input type="number" id="cvS" min="0" max="99" value="34" inputmode="numeric"></label>
+            <label class="f">Cobre (c)<input type="number" id="cvC" min="0" max="99" value="56" inputmode="numeric"></label>
+          </div>
+          <p style="margin-top:12px">= <b class="num" id="cvOut">123.456</b> cobre &nbsp;·&nbsp; <span class="num" id="cvGold">12,3456 g</span></p>
+        </div>
+        <div class="card">
+          <h3>🏷️ A taxa do Auction House</h3>
+          <p style="color:var(--text-2)">Quando algo vende no AH, o jogo fica com uma porcentagem (o padrão do app é <b>5%</b>, ajustável em Settings). Por isso o app mostra a <b style="color:var(--text)">receita líquida</b>, que é o que realmente cai no seu bolso.</p>
+          <p style="color:var(--text-2)">Vender para um NPC (vendedor) não tem taxa. Às vezes isso rende mais, e o app avisa com "via NPC".</p>
+        </div>
+      </div>
+
+      <div class="grid g3" style="margin-top:12px">
+        <div class="card"><h3>📉 Menor preço × mediana</h3><p style="color:var(--text-2);font-size:14px"><b style="color:var(--text)">Menor preço</b> é o anúncio mais barato agora. <b style="color:var(--text)">Mediana</b> é o preço "do meio" de tudo que está anunciado. Se o menor preço está bem abaixo da mediana, alguém está vendendo barato.</p></div>
+        <div class="card"><h3>✅ Vendas confirmadas × estimadas</h3><p style="color:var(--text-2);font-size:14px">O jogo não diz o que vendeu, então a fonte <b>deduz</b> comparando um snapshot com o seguinte. "~300 (120 ✓)" significa cerca de 300 vendidos, 120 deles confirmados. Equipamentos têm só estimativas.</p></div>
+        <div class="card"><h3>💧 Liquidez</h3><p style="color:var(--text-2);font-size:14px">É a facilidade de vender, numa nota de 0 a 100. Lucro alto com liquidez baixa costuma virar item encalhado. <b style="color:var(--text)">Iniciante: prefira liquidez "Alta" ou "Média".</b></p></div>
+      </div>
+
+      <div class="callout ok"><span class="ic">🎯</span><div><b>A regra de ouro</b>Lucro por unidade não é lucro por dia. Um item com 50g de lucro que vende 1 por semana rende menos que um com 2g de lucro que vende 200 por dia. Por isso o Dashboard ordena por <b>lucro × volume × liquidez</b>.</div></div>
+    </section>
+
+    <!-- 4 -->
+    <section id="tour">
+      <div class="kicker">Tour interativo</div>
+      <h2>Conhecendo a tela</h2>
+      <p class="lead">Clique nos itens do menu da esquerda para ver o que cada área faz e quando usar.</p>
+
+      <div class="mock" role="tablist" aria-label="Módulos do Forge Market">
+        <div class="side" id="tourSide"></div>
+        <div class="pane" id="tourPane" role="tabpanel" aria-live="polite"></div>
+      </div>
+
+      <h3 style="margin-top:26px">A barra do topo</h3>
+      <p style="color:var(--text-2)">Fica sempre visível. Clique para entender cada parte:</p>
+      <div class="topbar-demo" id="topbarDemo">
+        <button type="button" data-k="mercado">US · PvP · Horde us-2-113</button>
+        <button type="button" data-k="live">● Ao vivo</button>
+        <button type="button" data-k="snap">Snapshot 26 min atrás</button>
+        <button type="button" data-k="refresh">⟳ Atualizar</button>
+        <button type="button" data-k="perfil">J</button>
+      </div>
+      <div id="topbarExplain">Escolha um item acima.</div>
+    </section>
+
+    <!-- 5 -->
+    <section id="primeiro">
+      <div class="kicker">Mão na massa</div>
+      <h2>Seu primeiro gold, passo a passo</h2>
+      <p class="lead">Marque cada etapa conforme concluir. O progresso fica salvo neste navegador.</p>
+      <div class="meter" aria-hidden="true"><span id="meter"></span></div>
+      <ul class="check" id="firstSteps"></ul>
+      <div class="callout"><span class="ic">🧪</span><div><b>Comece pequeno</b>Na primeira vez, fabrique uma quantidade pequena (5 a 10 unidades). Se vender bem e o preço se mantiver, aumente aos poucos. É assim que você aprende o ritmo de cada item sem arriscar muito gold.</div></div>
+    </section>
+
+    <!-- 6 -->
+    <section id="simulador">
+      <div class="kicker">Treine o olho</div>
+      <h2>Simulador de lucro</h2>
+      <p class="lead">Uma versão simplificada da Crafting Calculator. Mexa nos valores para entender como custo, preço, taxa e volume mudam o resultado. No app, os preços vêm do mercado automaticamente.</p>
+      <div class="tool">
+        <div class="row">
+          <label class="f">Custo dos materiais por unidade (g)<input type="number" id="smCost" min="0" step="0.01" value="1.20"></label>
+          <label class="f">Preço de venda por unidade (g)<input type="number" id="smPrice" min="0" step="0.01" value="2.00"></label>
+          <label class="f">Quantidade a fabricar<input type="number" id="smQty" min="1" step="1" value="20"></label>
+          <label class="f">Taxa do AH (%)<input type="number" id="smFee" min="0" max="100" step="0.5" value="5"></label>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <label class="f" style="flex:2 1 240px">Vendas do item nas últimas 24h (volume): <b class="num" id="smVolLbl">150</b><input type="range" id="smVol" min="0" max="1000" step="5" value="150"></label>
+        </div>
+        <div class="result">
+          <div><small>Receita líquida</small><b class="num" id="rNet">—</b></div>
+          <div><small>Lucro total</small><b class="num" id="rProfit">—</b></div>
+          <div><small>Margem</small><b class="num" id="rMargin">—</b></div>
+          <div><small>ROI</small><b class="num" id="rRoi">—</b></div>
+        </div>
+        <div class="bar" aria-hidden="true"><span id="bCost" style="background:var(--muted)"></span><span id="bFee" style="background:var(--warn)"></span><span id="bProfit" style="background:var(--profit)"></span></div>
+        <div class="legend"><span><i style="background:var(--muted)"></i>Custo</span><span><i style="background:var(--warn)"></i>Taxa do AH</span><span><i style="background:var(--profit)"></i>Lucro</span></div>
+        <div class="verdict" id="verdict"></div>
+        <p style="color:var(--muted);font-size:13px;margin:10px 0 0">Margem = lucro ÷ receita líquida. ROI = lucro ÷ custo, ou seja, quanto o gold investido rendeu.</p>
+      </div>
+    </section>
+
+    <!-- 7 -->
+    <section id="estrategias">
+      <div class="kicker">Como tirar proveito</div>
+      <h2>Estratégias que funcionam para iniciantes</h2>
+      <p class="lead">Abra cada estratégia para ver como aplicá-la no Forge Market.</p>
+
+      <details open><summary>1. Fabrique o que tem lucro <em>e</em> vende</summary><div>
+        No <b>Dashboard</b>, a lista "Melhores oportunidades" já vem na ordem <b>Equilíbrio</b> (lucro × volume × liquidez). Clique em uma linha para abri-la na Crafting Calculator e confira três coisas: <span class="pill profit">Lucro un. positivo</span> <span class="pill gold">Liquidez Média/Alta</span> <span class="pill">Vendas 24h razoáveis</span>. Se a profissão não for a sua, use o filtro em <b>Professions</b>.
+      </div></details>
+
+      <details><summary>2. Não inunde o mercado</summary><div>
+        Se um item vende 50 por dia e você anuncia 200, o preço despenca. A Calculadora avisa quando a quantidade planejada passa do volume das últimas 24h. Em <b>Settings › Precificação</b>, "Fatia do volume diário" (padrão de 10%) define quanto do mercado o app considera realista você vender.
+      </div></details>
+
+      <details><summary>3. Fabricar ou vender os materiais?</summary><div>
+        Às vezes o material bruto vale mais do que o produto fabricado. A Calculadora mostra o cartão <b>Fabricar × vender materiais</b>. Se aparecer "Vender os materiais rende mais", não fabrique: venda os materiais direto. Isso vale muito para o que você farma.
+      </div></details>
+
+      <details><summary>4. Use cooldowns todo dia (dinheiro "garantido")</summary><div>
+        Algumas receitas só podem ser feitas de tempos em tempos (por exemplo, transmutes de Alchemy). Como pouca gente faz, costumam ser lucrativas. Cadastre em <b>Farm Planner › Cooldowns</b>, clique em <b>Usei agora</b> ao fazer, e o app conta o tempo até liberar de novo. O Dashboard mostra quando estão disponíveis.
+      </div></details>
+
+      <details><summary>5. Compre barato com alertas</summary><div>
+        Na página de um item (clique nele no Auction House), use <b>Alerta</b> e defina "abaixo de X". Quando um novo snapshot mostrar o preço abaixo do limite, o app avisa na tela. Isso é ótimo para estocar materiais que você usa sempre.
+      </div></details>
+
+      <details><summary>6. Material do inventário não é de graça</summary><div>
+        Mesmo que você tenha farmado, o material poderia ser vendido. A Calculadora considera isso: o lucro "econômico" usa o <b>preço de reposição</b>. Ela também mostra o <b>desembolso de caixa</b> (só o que você ainda precisa comprar). Registre seus materiais em <b>Materials › Inventário</b> para ver as duas visões.
+      </div></details>
+
+      <details><summary>7. Descubra se vale farmar ou comprar</summary><div>
+        Depois de farmar, registre a sessão em <b>Farm Planner › Atividades</b> (rota, minutos e o que conseguiu). O app calcula <b>gold por hora</b> por rota. Em Materials, cada material mostra quanto você economiza por hora farmando em vez de comprar. Se o gold por hora for baixo, compre o material e use o tempo em outra coisa.
+      </div></details>
+
+      <details><summary>8. Fique de olho em itens "estimados" e incompletos</summary><div>
+        <span class="pill loss">incompleto</span> significa que algum ingrediente não tem preço no mercado, então o custo real é desconhecido. Informe um preço manual no ingrediente ou ignore a receita. Em equipamentos (não-commodity), as vendas são sempre estimadas: seja mais conservador.
+      </div></details>
+    </section>
+
+    <!-- 8 -->
+    <section id="rotina">
+      <div class="kicker">Hábito diário</div>
+      <h2>Uma rotina de 15 minutos</h2>
+      <p class="lead">Faça isso antes de jogar. O Farm Planner tem um checklist diário que reinicia sozinho todo dia; cadastre estas tarefas nele.</p>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th>Quando</th><th>O que fazer</th><th>Onde no app</th></tr></thead>
+          <tbody>
+            <tr><td>1 min</td><td>Ver se o snapshot é recente e se há alertas disparados</td><td>Topo + Dashboard</td></tr>
+            <tr><td>1 min</td><td>Usar os cooldowns que estão disponíveis</td><td>Dashboard › Cooldowns / Farm Planner</td></tr>
+            <tr><td>5 min</td><td>Escolher 1 a 3 oportunidades e conferir na Calculadora</td><td>Dashboard → Crafting Calculator</td></tr>
+            <tr><td>2 min</td><td>Gerar a lista de compras e comprar no jogo</td><td>Calculadora › Lista de compras</td></tr>
+            <tr><td>—</td><td>Fabricar e anunciar um pouco abaixo do menor preço</td><td>No jogo</td></tr>
+            <tr><td>2 min</td><td>Registrar farm e atualizar o inventário</td><td>Farm Planner › Atividades · Materials › Inventário</td></tr>
+            <tr><td>1 min</td><td>Marcar as tarefas do dia como feitas</td><td>Farm Planner › Checklist</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout"><span class="ic">⏱️</span><div><b>Quando o mercado muda?</b>Os preços são atualizados cerca de uma vez por hora (para servidores US, geralmente alguns minutos depois da hora cheia). Com "Ao vivo" ligado, o app atualiza sozinho. Clicar em Atualizar várias vezes não traz dados novos.</div></div>
+    </section>
+
+    <!-- 9 -->
+    <section id="arquivos">
+      <div class="kicker">Para os curiosos</div>
+      <h2>Onde fica cada coisa</h2>
+      <p class="lead">Você não precisa mexer em nenhum destes arquivos para usar o app. Este mapa serve para quando quiser fazer backup, mudar uma configuração ou entender a estrutura.</p>
+      <div class="tree"><span class="k">forge-market/</span>
+├─ <span class="k">start.bat</span>            <span class="c">← abre tudo (use sempre este)</span>
+├─ <span class="k">stop.bat</span>             <span class="c">← desliga sem apagar dados</span>
+├─ <span class="k">backup.bat</span>           <span class="c">← cópia completa do banco em .\backups\</span>
+├─ <span class="k">.env</span>                 <span class="c">← portas e configurações locais (criado na 1ª execução)</span>
+├─ .env.example         <span class="c">← modelo do .env</span>
+├─ docker-compose.yml   <span class="c">← como os 3 "pedaços" do app se conectam</span>
+├─ README.md            <span class="c">← instruções resumidas</span>
+├─ ARCHITECTURE.md      <span class="c">← como foi construído (técnico)</span>
+├─ API_INTEGRATIONS.md  <span class="c">← fontes de dados (técnico)</span>
+├─ <span class="k">docs/GUIA.html</span>       <span class="c">← este guia</span>
+├─ backend/             <span class="c">← o "cérebro": cálculos, banco de dados, sincronização</span>
+│  ├─ app/domain/       <span class="c">← regras de dinheiro, lucro e liquidez</span>
+│  ├─ app/api/          <span class="c">← endereços que a tela consulta (/docs mostra todos)</span>
+│  └─ tests/            <span class="c">← testes automáticos</span>
+└─ frontend/            <span class="c">← a tela que você usa no navegador</span>
+   └─ src/pages/        <span class="c">← uma página para cada item do menu</span></div>
+      <div class="grid g3" style="margin-top:12px">
+        <div class="card"><h3>🗄️ Seus dados</h3><p style="color:var(--text-2);font-size:14px">Ficam num banco PostgreSQL dentro do Docker (volume <code>forge_pgdata</code>). Sobrevivem a <code>stop.bat</code>, reinicializações e atualizações.</p></div>
+        <div class="card"><h3>💾 Backup</h3><p style="color:var(--text-2);font-size:14px"><b>Settings › Backup</b>: baixe seus dados pessoais em JSON ou o banco completo. Para restaurar, use a mesma tela; o app cria um backup de segurança antes.</p></div>
+        <div class="card"><h3>🔒 Privacidade</h3><p style="color:var(--text-2);font-size:14px">Tudo roda só no seu PC (<code>localhost</code>), sem login e sem enviar seus dados para ninguém. A internet só é usada para baixar preços.</p></div>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section id="problemas">
+      <div class="kicker">Socorro</div>
+      <h2>Problemas comuns</h2>
+      <details><summary>O start.bat diz que o Docker não foi encontrado</summary><div>Instale o Docker Desktop e reinicie o computador. Depois abra o Docker Desktop uma vez (aceite os termos) e rode <code>start.bat</code> de novo.</div></details>
+      <details><summary>"A porta 3000 já está em uso"</summary><div>Outro programa está usando a porta. Abra o arquivo <code>.env</code> no Bloco de Notas, troque <code>FRONTEND_PORT=3000</code> por <code>FRONTEND_PORT=3010</code>, salve e rode <code>start.bat</code>. O app passa a abrir em <code>http://localhost:3010</code>.</div></details>
+      <details><summary>O topo mostra "desatualizado" ou "Reconectando"</summary><div>A fonte de dados pode estar fora do ar ou sua internet caiu. O app continua funcionando com os últimos preços salvos e tenta de novo sozinho. Os detalhes ficam em <b>Settings › Sincronização</b>, no registro.</div></details>
+      <details><summary>Uma receita aparece como "incompleto"</summary><div>Algum ingrediente não está à venda no AH nem em NPC. Na Calculadora, clique em <b>manual</b> ao lado do preço do ingrediente e informe quanto ele custa para você.</div></details>
+      <details><summary>Os preços não batem com os do jogo</summary><div>Confira se o mercado selecionado (no topo) é o do seu servidor e da sua facção. Lembre também que os dados são de até 1 hora atrás, e que alguém pode ter comprado ou anunciado depois.</div></details>
+      <details><summary>Funciona sem internet?</summary><div>Funciona para consultar: a interface abre com os últimos dados salvos. Atualizar o mercado precisa de internet.</div></details>
+      <details><summary>Como atualizar o app sem perder nada?</summary><div>Rode <code>stop.bat</code>, substitua os arquivos do projeto pela nova versão (sem apagar o <code>.env</code>) e rode <code>start.bat</code>. O banco é atualizado automaticamente. Por segurança, faça um backup antes.</div></details>
+    </section>
+
+    <!-- 11 -->
+    <section id="glossario">
+      <div class="kicker">Consulta rápida</div>
+      <h2>Glossário</h2>
+      <input type="text" class="gloss-search" id="glossSearch" placeholder="Buscar termo… (ex.: liquidez, ROI)" aria-label="Buscar no glossário">
+      <dl class="gloss" id="gloss"></dl>
+      <p class="empty" id="glossEmpty">Nenhum termo encontrado.</p>
+    </section>
+
+    <footer>
+      Forge Market · dados de mercado: <a href="https://auctionhouse.tk.gg" target="_blank" rel="noreferrer">auctionhouse.tk.gg</a>, derivados da API da Blizzard. Não afiliado à Blizzard Entertainment. World of Warcraft é marca registrada da Blizzard Entertainment.
+    </footer>
+  </main>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var store = {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) { /* storage unavailable */ } }
+  };
+
+  // ---------------- theme
+  var root = document.documentElement;
+  var saved = store.get('fm-guide-theme');
+  if (saved) root.dataset.theme = saved;
+  document.getElementById('themeBtn').addEventListener('click', function () {
+    var cur = root.dataset.theme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    var next = cur === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    store.set('fm-guide-theme', next);
+  });
+
+  // ---------------- money helpers
+  function fmtGold(copper) {
+    var neg = copper < 0; var a = Math.abs(Math.round(copper));
+    var g = Math.floor(a / 10000), s = Math.floor((a % 10000) / 100), c = a % 100;
+    var parts = [];
+    if (g) parts.push(g.toLocaleString('pt-BR') + '<span class="coin-g">g</span>');
+    if (g || s) parts.push(s + '<span class="coin-s">s</span>');
+    parts.push(c + '<span class="coin-c">c</span>');
+    return (neg ? '−' : '') + parts.join(' ');
+  }
+
+  // ---------------- converter
+  var cvG = document.getElementById('cvG'), cvS = document.getElementById('cvS'), cvC = document.getElementById('cvC');
+  function conv() {
+    var t = (+cvG.value || 0) * 10000 + Math.min(99, +cvS.value || 0) * 100 + Math.min(99, +cvC.value || 0);
+    document.getElementById('cvOut').textContent = t.toLocaleString('pt-BR');
+    document.getElementById('cvGold').textContent = (t / 10000).toLocaleString('pt-BR', { minimumFractionDigits: 4, maximumFractionDigits: 4 }) + ' g';
+  }
+  [cvG, cvS, cvC].forEach(function (el) { el.addEventListener('input', conv); });
+  conv();
+
+  // ---------------- tour
+  var modules = [
+    { id: 'dash', icon: '📊', name: 'Dashboard', what: 'Sua página inicial. Um resumo de tudo que importa agora.',
+      items: ['<b>Cartões no topo:</b> quantas receitas dão lucro ou prejuízo, o lucro potencial por dia e o progresso do checklist.', '<b>Melhores oportunidades:</b> as receitas mais promissoras agora. Dá para ordenar por equilíbrio, lucro, margem ou liquidez.', '<b>Materiais mais negociados</b>, <b>cooldowns</b> e <b>alertas</b> disparados.'],
+      tip: 'Comece todo dia por aqui. Clicar numa oportunidade abre a receita direto na calculadora.' },
+    { id: 'ah', icon: '🏪', name: 'Auction House', what: 'Todos os itens à venda no seu servidor, com preço, quantidade e vendas.',
+      items: ['<b>Busca</b> por nome ou ID e <b>filtros</b> por categoria, profissão e tipo.', 'Clique num item para ver <b>gráficos de preço</b>, <b>order book</b> (todos os anúncios), <b>transações</b> e a <b>comparação</b> com outros servidores.', 'A estrela ⭐ marca favoritos, e o botão <b>Alerta</b> avisa quando o preço chega onde você quer.'],
+      tip: 'Use a coluna "Tendência 24h" para ver se o preço está subindo ou caindo antes de comprar.' },
+    { id: 'prof', icon: '📜', name: 'Professions', what: 'Todas as profissões e receitas, com o lucro de cada uma.',
+      items: ['Cada profissão mostra quantas receitas dão <b>lucro</b> ou <b>prejuízo</b> e os melhores produtos.', 'Dentro de uma profissão: filtros por categoria e situação, e ordenação por lucro, margem ou liquidez.', 'Você pode criar <b>receitas manuais</b> se algo não estiver na fonte de dados.'],
+      tip: 'Entre na profissão que o seu personagem tem e filtre por "Lucrativas".' },
+    { id: 'calc', icon: '🧮', name: 'Crafting Calculator', what: 'O coração do app: calcula exatamente quanto você ganha fabricando algo.',
+      items: ['Escolha a receita e a <b>quantidade</b>. O app calcula os crafts, os ingredientes e quanto comprar.', 'Compara 4 preços de venda: <b>menor preço</b>, <b>mediana</b>, <b>manual</b> e <b>preço-alvo</b>.', 'Mostra custo, taxa, lucro, margem, ROI e <b>fabricar × vender materiais</b>.', 'O botão <b>Lista de compras</b> gera a lista com o que falta comprar.'],
+      tip: 'Se o lucro só aparece no cenário "Preço mediano", você depende de vender acima do menor anúncio. Isso é mais arriscado.' },
+    { id: 'mat', icon: '💎', name: 'Materials', what: 'Seus materiais: preços, estoque, compras e alertas.',
+      items: ['<b>Catálogo:</b> preço no AH, no NPC, o custo efetivo de compra e quanto você recebe vendendo.', '<b>Inventário:</b> registre o que tem e quanto pagou.', '<b>Listas de compras</b> com custo estimado e <b>alertas</b> de preço.'],
+      tip: 'Clique num material para ver se compensa farmá-lo ou comprá-lo.' },
+    { id: 'farm', icon: '🗺️', name: 'Farm Planner', what: 'Organiza sua rotina de jogo.',
+      items: ['<b>Checklist</b> diário, que reinicia sozinho todo dia.', '<b>Rotas</b> de farm com locais e materiais.', '<b>Atividades:</b> registre cada sessão e veja o gold por hora.', '<b>Metas</b> e <b>cooldowns</b> com contagem regressiva.'],
+      tip: 'Registre pelo menos 3 sessões de cada rota. Assim o gold por hora fica confiável.' },
+    { id: 'hist', icon: '📈', name: 'History', what: 'Gráficos de como as coisas mudaram com o tempo.',
+      items: ['Preço por hora e por dia, volume e quantidade disponível de qualquer item.', '<b>Rentabilidade</b> de uma receita ao longo do tempo.', '<b>Custo dos materiais</b>, comparando até 3 itens.'],
+      tip: 'Antes de investir alto num item, veja se o lucro dele é estável ou só um pico de hoje.' },
+    { id: 'set', icon: '⚙️', name: 'Settings', what: 'Configurações, backup e informações.',
+      items: ['<b>Mercado:</b> região, ruleset, facção e taxa do AH.', '<b>Precificação:</b> como o app calcula compra e venda e a margem mínima.', '<b>Backup</b>, <b>importação de planilha</b> e o <b>registro de sincronização</b>.'],
+      tip: 'A primeira coisa a fazer é conferir se o mercado é o do SEU servidor.' }
+  ];
+  var side = document.getElementById('tourSide'), pane = document.getElementById('tourPane');
+  function showModule(i) {
+    var m = modules[i];
+    Array.prototype.forEach.call(side.children, function (b, j) { b.setAttribute('aria-selected', String(i === j)); b.tabIndex = i === j ? 0 : -1; });
+    pane.innerHTML = '<h3>' + m.icon + ' ' + m.name + '</h3><p class="what">' + m.what + '</p><ul>' + m.items.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul><div class="tip">' + m.tip + '</div>';
+  }
+  modules.forEach(function (m, i) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.setAttribute('role', 'tab'); b.innerHTML = '<span>' + m.icon + '</span>' + m.name;
+    b.addEventListener('click', function () { showModule(i); });
+    b.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); var n = (i + 1) % modules.length; showModule(n); side.children[n].focus(); }
+      if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); var p = (i - 1 + modules.length) % modules.length; showModule(p); side.children[p].focus(); }
+    });
+    side.appendChild(b);
+  });
+  showModule(0);
+
+  var topbarText = {
+    mercado: '<b>Mercado selecionado:</b> região · ruleset · facção e o código interno. Troque em Settings › Mercado. Um * indica que o nome do ruleset foi deduzido pela comunidade.',
+    live: '<b>Conexão:</b> "Ao vivo" (verde) significa que o app recebe na hora cada novo snapshot. "Reconectando" é temporário. "Servidor offline" indica que o app local foi fechado.',
+    snap: '<b>Último snapshot:</b> de quando são os preços que você está vendo. Se aparecer "desatualizado", a fonte está demorando, mas os dados antigos continuam disponíveis.',
+    refresh: '<b>Atualizar:</b> busca um snapshot novo agora. Só baixa se existir um mais recente; a fonte publica cerca de 1 por hora.',
+    perfil: '<b>Perfil local:</b> seu nome e personagens (Settings › Aparência e perfil). Não há login; tudo fica no seu PC.'
+  };
+  var demo = document.getElementById('topbarDemo');
+  demo.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    Array.prototype.forEach.call(demo.children, function (x) { x.classList.toggle('on', x === b); });
+    document.getElementById('topbarExplain').innerHTML = topbarText[b.dataset.k];
+  });
+
+  // ---------------- first steps checklist
+  var steps = [
+    ['Abra o app com start.bat', 'Espere o Dashboard mostrar números (1–2 minutos na primeira vez).', 'start.bat'],
+    ['Confira o seu mercado', 'Região, ruleset e facção iguais aos do seu personagem.', 'Settings › Mercado'],
+    ['Escolha uma oportunidade', 'No Dashboard, pegue uma da SUA profissão com liquidez Média ou Alta.', 'Dashboard › Melhores oportunidades'],
+    ['Confira na Calculadora', 'Coloque uma quantidade pequena (5–10). Veja se o lucro é positivo nos cenários "menor preço" e "mediana".', 'Crafting Calculator'],
+    ['Gere a lista de compras', 'O botão "Lista de compras" cria a lista só com o que falta.', 'Calculadora › Lista de compras'],
+    ['Compre, fabrique e anuncie no jogo', 'Anuncie um pouco abaixo do menor preço para vender mais rápido.', 'No jogo'],
+    ['Registre o que sobrou', 'Adicione materiais restantes ao inventário, com o custo que pagou.', 'Materials › Inventário'],
+    ['Crie sua rotina diária', 'Cadastre tarefas e cooldowns para repetir amanhã.', 'Farm Planner']
+  ];
+  var list = document.getElementById('firstSteps');
+  var state = {};
+  try { state = JSON.parse(store.get('fm-guide-steps') || '{}'); } catch (e) { state = {}; }
+  function renderMeter() {
+    var done = steps.filter(function (_, i) { return state[i]; }).length;
+    document.getElementById('meter').style.width = (done / steps.length * 100) + '%';
+    document.getElementById('pillProgress').textContent = 'Primeiros passos: ' + done + '/' + steps.length;
+  }
+  steps.forEach(function (s, i) {
+    var li = document.createElement('li');
+    var id = 'st' + i;
+    li.innerHTML = '<input type="checkbox" id="' + id + '"><label for="' + id + '" style="cursor:pointer"><b>' + s[0] + '</b><span>' + s[1] + '</span><br><span class="where">→ ' + s[2] + '</span></label>';
+    var cb = li.querySelector('input');
+    cb.checked = !!state[i]; li.classList.toggle('done', cb.checked);
+    cb.addEventListener('change', function () { state[i] = cb.checked; li.classList.toggle('done', cb.checked); store.set('fm-guide-steps', JSON.stringify(state)); renderMeter(); });
+    list.appendChild(li);
+  });
+  renderMeter();
+
+  // ---------------- simulator
+  var ids = ['smCost', 'smPrice', 'smQty', 'smFee', 'smVol'];
+  var el = {}; ids.forEach(function (k) { el[k] = document.getElementById(k); });
+  function sim() {
+    var cost = Math.max(0, +el.smCost.value || 0) * 10000;
+    var price = Math.max(0, +el.smPrice.value || 0) * 10000;
+    var qty = Math.max(1, Math.floor(+el.smQty.value || 1));
+    var fee = Math.min(100, Math.max(0, +el.smFee.value || 0));
+    var vol = +el.smVol.value;
+    document.getElementById('smVolLbl').textContent = vol.toLocaleString('pt-BR');
+    var gross = price * qty, feeAmt = gross * fee / 100, net = gross - feeAmt, totalCost = cost * qty, profit = net - totalCost;
+    var margin = net > 0 ? profit / net * 100 : null, roi = totalCost > 0 ? profit / totalCost * 100 : null;
+    document.getElementById('rNet').innerHTML = fmtGold(net);
+    var pe = document.getElementById('rProfit');
+    pe.innerHTML = (profit > 0 ? '+' : '') + fmtGold(profit);
+    pe.style.color = profit > 0 ? 'var(--profit)' : profit < 0 ? 'var(--loss)' : '';
+    document.getElementById('rMargin').textContent = margin === null ? '—' : margin.toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + '%';
+    document.getElementById('rRoi').textContent = roi === null ? '—' : roi.toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + '%';
+    var base = Math.max(gross, totalCost) || 1;
+    document.getElementById('bCost').style.width = Math.min(100, totalCost / base * 100) + '%';
+    document.getElementById('bFee').style.width = Math.min(100, feeAmt / base * 100) + '%';
+    document.getElementById('bProfit').style.width = Math.max(0, profit) / base * 100 + '%';
+    var v = document.getElementById('verdict');
+    if (profit <= 0) { v.className = 'verdict bad'; v.textContent = '✗ Prejuízo: com a taxa, vender não cobre o custo. Não fabrique, ou venda os materiais.'; }
+    else if (vol === 0) { v.className = 'verdict bad'; v.textContent = '✗ Lucro no papel, mas ninguém comprou nas últimas 24h. O item pode ficar encalhado.'; }
+    else if (qty > vol * 0.25) { v.className = 'verdict meh'; v.textContent = '⚠ Lucrativo, mas você quer vender ' + qty + ' e o mercado vende ~' + vol + '/dia. Produza menos ou venda aos poucos.'; }
+    else if (margin < 10) { v.className = 'verdict meh'; v.textContent = '⚠ Margem apertada (<10%). Uma pequena queda de preço vira prejuízo.'; }
+    else { v.className = 'verdict good'; v.textContent = '✓ Boa oportunidade: lucro positivo, margem saudável e volume compatível com a sua quantidade.'; }
+  }
+  ids.forEach(function (k) { el[k].addEventListener('input', sim); });
+  sim();
+
+  // ---------------- glossary
+  var terms = [
+    ['Auction House (AH)', 'A casa de leilões do jogo, onde jogadores compram e vendem itens.'],
+    ['Snapshot', 'Uma "foto" de todos os anúncios do AH, tirada cerca de 1 vez por hora.'],
+    ['Menor preço (ask)', 'O anúncio mais barato do item agora.'],
+    ['Mediana', 'O preço do meio entre todos os anúncios. Ignora preços absurdos.'],
+    ['Disponível (listed)', 'Quantas unidades estão anunciadas no momento.'],
+    ['Profundidade 5%', 'Quantas unidades existem até 5% acima do menor preço. Muitas = difícil o preço subir.'],
+    ['Vendas 24h', 'Unidades vendidas (deduzidas) nas últimas 24 horas. É um piso: o real pode ser maior.'],
+    ['Confirmadas ✓', 'Parte das vendas que tem prova (o anúncio diminuiu). O resto é estimativa.'],
+    ['Commodity', 'Item que se empilha (minérios, ervas, poções). Quem compra leva sempre o mais barato.'],
+    ['Não-commodity', 'Equipamentos e afins. Todas as vendas são estimadas.'],
+    ['Taxa do AH', 'Porcentagem que o jogo cobra sobre a venda no AH (padrão de 5% no app).'],
+    ['Receita líquida', 'O que você recebe de verdade: preço × quantidade − taxa.'],
+    ['Lucro', 'Receita líquida − custo dos materiais.'],
+    ['Margem', 'Lucro ÷ receita líquida. Mostra quanto de cada venda é lucro.'],
+    ['ROI', 'Lucro ÷ custo. Quanto o gold que você investiu rendeu.'],
+    ['Liquidez', 'Nota de 0 a 100 de quão fácil é vender: volume, estoque, última venda e confiança dos dados.'],
+    ['Potencial diário', 'Estimativa de lucro por dia vendendo uma fatia do volume, limitada pelo cooldown.'],
+    ['Cooldown', 'Tempo de espera para repetir uma receita ou habilidade (por exemplo, transmutes).'],
+    ['Preço de reposição', 'Quanto custaria comprar de novo um material hoje. É a base do lucro "econômico".'],
+    ['Desembolso de caixa', 'Só o gold que você ainda precisa gastar (desconta o que já tem no inventário).'],
+    ['Undercut', 'Anunciar um pouco abaixo do menor preço para vender primeiro.'],
+    ['NPC / Vendor', 'Vendedor controlado pelo jogo. Vende alguns reagentes (frascos, linhas) e compra qualquer item por um preço fixo.'],
+    ['Ruleset', 'Tipo de servidor: PvP, Normal, Roleplay… Cada um tem o seu próprio AH.'],
+    ['Blackwater', 'Auction House neutro, compartilhado entre as facções.']
+  ];
+  var dl = document.getElementById('gloss');
+  terms.forEach(function (t) { var d = document.createElement('div'); d.innerHTML = '<dt>' + t[0] + '</dt><dd>' + t[1] + '</dd>'; d.dataset.s = (t[0] + ' ' + t[1]).toLowerCase(); dl.appendChild(d); });
+  document.getElementById('glossSearch').addEventListener('input', function (e) {
+    var q = e.target.value.trim().toLowerCase(), n = 0;
+    Array.prototype.forEach.call(dl.children, function (d) { var show = !q || d.dataset.s.indexOf(q) >= 0; d.style.display = show ? '' : 'none'; if (show) n++; });
+    document.getElementById('glossEmpty').style.display = n ? 'none' : 'block';
+  });
+
+  // ---------------- active section in TOC
+  var links = Array.prototype.slice.call(document.querySelectorAll('nav.toc a'));
+  if ('IntersectionObserver' in window) {
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id); });
+      });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    document.querySelectorAll('main section').forEach(function (s) { obs.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>

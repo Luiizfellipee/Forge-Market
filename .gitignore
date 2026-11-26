@@ -1,0 +1,14 @@
+.env
+backups/
+node_modules/
+dist/
+__pycache__/
+*.pyc
+.pytest_cache/
+frontend/test-results/
+frontend/playwright-report/
+frontend/e2e/screenshots/
+*.log
+
+# planilhas pessoais
+*.xlsx

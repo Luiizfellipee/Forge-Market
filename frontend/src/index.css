@@ -1,0 +1,170 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* ---------------------------------------------------------------- design tokens
+   Dark-first professional palette: graphite surfaces, discreet gold accent,
+   green = profit, red = loss. Light theme is a selected counterpart, not an inversion. */
+:root {
+  color-scheme: dark;
+  --bg: #0b0c0e;
+  --surface: #121417;
+  --surface-2: #171a1e;
+  --surface-3: #1e2227;
+  --border: #252a31;
+  --border-strong: #333a43;
+  --text: #e8e6e1;
+  --text-2: #a3a8b0;
+  --muted: #747b85;
+  --gold: #c9a45c;
+  --gold-strong: #e2bd6c;
+  --gold-soft: rgba(201, 164, 92, 0.12);
+  --profit: #3fb950;
+  --profit-soft: rgba(63, 185, 80, 0.12);
+  --loss: #f0564e;
+  --loss-soft: rgba(240, 86, 78, 0.12);
+  --warn: #d29922;
+  --info: #58a6ff;
+  /* chart series (validated with the dataviz checker on #121417) */
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --series-1-soft: #84b9f3;
+  --grid: #20252b;
+  /* coins */
+  --coin-gold: #e6c35c;
+  --coin-silver: #c4c8cc;
+  --coin-copper: #c98552;
+  /* item quality (game convention) */
+  --q-poor: #9d9d9d;
+  --q-common: #f0f0f0;
+  --q-uncommon: #1eff00;
+  --q-rare: #0070dd;
+  --q-epic: #a335ee;
+  --q-legendary: #ff8000;
+  --radius: 10px;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f4f3f0;
+  --surface: #ffffff;
+  --surface-2: #f8f7f4;
+  --surface-3: #efede8;
+  --border: #e2dfd8;
+  --border-strong: #cfcbc2;
+  --text: #1b1c1e;
+  --text-2: #4d525a;
+  --muted: #737983;
+  --gold: #9a7428;
+  --gold-strong: #7d5c17;
+  --gold-soft: rgba(154, 116, 40, 0.1);
+  --profit: #1a7f37;
+  --profit-soft: rgba(26, 127, 55, 0.1);
+  --loss: #cf222e;
+  --loss-soft: rgba(207, 34, 46, 0.08);
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --series-1-soft: #9dc8f7;
+  --grid: #ebe8e2;
+  --coin-gold: #a67c00;
+  --coin-silver: #6b7178;
+  --coin-copper: #a35a26;
+  --q-common: #3a3a3a;
+  --q-uncommon: #138a00;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-text: var(--text);
+  --color-text-2: var(--text-2);
+  --color-muted: var(--muted);
+  --color-gold: var(--gold);
+  --color-gold-strong: var(--gold-strong);
+  --color-gold-soft: var(--gold-soft);
+  --color-profit: var(--profit);
+  --color-profit-soft: var(--profit-soft);
+  --color-loss: var(--loss);
+  --color-loss-soft: var(--loss-soft);
+  --color-warn: var(--warn);
+  --color-info: var(--info);
+  --font-sans: 'Inter', 'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Cascadia Mono', 'JetBrains Mono', ui-monospace, monospace;
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+}
+
+* {
+  border-color: var(--border);
+}
+
+/* grid children may shrink: wide tables scroll inside their card instead of pushing the layout */
+.grid > *,
+.flex-1 {
+  min-width: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: 'cv11', 'ss01';
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* thin, recessive scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+::selection {
+  background: var(--gold-soft);
+}
+
+.q-POOR { color: var(--q-poor); }
+.q-COMMON { color: var(--q-common); }
+.q-UNCOMMON { color: var(--q-uncommon); }
+.q-RARE { color: var(--q-rare); }
+.q-EPIC { color: var(--q-epic); }
+.q-LEGENDARY { color: var(--q-legendary); }
+
+.border-q-POOR { border-color: var(--q-poor); }
+.border-q-COMMON { border-color: color-mix(in srgb, var(--q-common) 45%, transparent); }
+.border-q-UNCOMMON { border-color: var(--q-uncommon); }
+.border-q-RARE { border-color: var(--q-rare); }
+.border-q-EPIC { border-color: var(--q-epic); }
+.border-q-LEGENDARY { border-color: var(--q-legendary); }
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.pulse-dot { animation: pulse-dot 1.6s ease-in-out infinite; }
+
+/* recharts: keep tooltips and axes on our tokens */
+.recharts-cartesian-axis-tick-value { fill: var(--muted); font-size: 11px; }
+.recharts-legend-item-text { color: var(--text-2) !important; font-size: 12px; }
+
+/* compact tables preference */
+:root[data-compact='true'] td { padding-top: 4px; padding-bottom: 4px; }
+:root[data-compact='true'] th { height: 30px; }
